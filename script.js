@@ -4,7 +4,7 @@ document.getElementById("year").textContent =
     new Date().getFullYear();
 
 // MAPTILER API KEY
-const MAPTILER_KEY = "pppI6OX3B7S4G3CIG6mf";
+const MAPTILER_KEY = "1AjlQ6Z4Ey5dC6hQVPka";
 
 // INITIALIZE MAP
 const map = L.map("impact-map", {
