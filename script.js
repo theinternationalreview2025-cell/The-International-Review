@@ -38,7 +38,13 @@ languageSelector.addEventListener("change", function () {
 });
 
 // VERIFIED LOCATIONS
-const locations = [];
+const locations = [
+    {
+        name: "New Jersey, United States",
+        coordinates: [40.0583, -74.4057],
+        description: "Contributor location"
+    }
+];
 
 // MAP MARKERS
 locations.forEach(location => {
