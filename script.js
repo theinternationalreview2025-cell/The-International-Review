@@ -43,6 +43,11 @@ const locations = [
         name: "New Jersey, United States",
         coordinates: [40.0583, -74.4057],
         description: "Contributor location"
+    },
+    {
+        name: "California, United States",
+        coordinates: [36.7783, -119.4179],
+        description: "Editorial headquarters"
     }
 ];
 
