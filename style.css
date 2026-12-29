@@ -609,3 +609,27 @@ footer p {
     }
 
 }
+
+/* EDITOR PORTRAIT */
+
+.editor-portrait {
+    max-width: 520px;
+    margin: 55px auto 45px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.editor-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(20, 44, 67, 0.15);
+}
+
+.editor-portrait figcaption {
+    font-family: Cambria, Georgia, serif;
+    font-size: 14px;
+    color: #687784;
+    margin-top: 15px;
+    letter-spacing: 0.3px;
+}
