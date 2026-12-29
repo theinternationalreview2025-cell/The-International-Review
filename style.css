@@ -484,18 +484,21 @@ footer p {
 
 .editor-content,
 .gratitude-content {
-    max-width: 780px;
+    max-width: 850px;
+    width: 100%;
+    box-sizing: border-box;
     margin: 0 auto;
-    padding: 75px 30px 100px;
+    padding: 80px 45px 110px;
 }
 
 .editor-content > p,
 .editor-section p,
 .gratitude-content p {
-    color: #586B79;
-    font-size: 15px;
-    line-height: 2;
-    margin-bottom: 25px;
+    font-family: Cambria, Georgia, serif;
+    font-size: 18px;
+    line-height: 1.9;
+    color: #435766;
+    margin: 0 0 30px;
 }
 
 .editor-section {
@@ -613,10 +616,13 @@ footer p {
 /* EDITOR PORTRAIT */
 
 .editor-portrait {
+    display: block;
+    width: 100%;
     max-width: 300px;
-    margin: 40px auto 45px;
-    padding: 0 20px;
+    margin: 40px auto 55px;
+    padding: 0;
     text-align: center;
+    box-sizing: border-box;
 }
 
 .editor-portrait img {
