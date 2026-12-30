@@ -253,3 +253,84 @@ if (
     });
 
 }
+
+/* =========================================
+   THE INTERNATIONAL REVIEW
+   EDITORIAL PHOTO VIEWER
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const photographs = document.querySelectorAll(
+        ".interview-featured-image img, .interview-gallery img"
+    );
+
+    // Only initialize the viewer on pages containing interview photos.
+    if (!photographs.length) return;
+
+    // CREATE THE IMAGE VIEWER
+
+    const photoDialog = document.createElement("dialog");
+    photoDialog.className = "photo-viewer";
+    photoDialog.setAttribute("aria-label", "Enlarged photograph");
+
+    const viewerContent = document.createElement("div");
+    viewerContent.className = "photo-viewer-content";
+
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "photo-viewer-close";
+    closeButton.textContent = "×";
+    closeButton.setAttribute("aria-label", "Close photograph");
+
+    const enlargedImage = document.createElement("img");
+    enlargedImage.className = "photo-viewer-image";
+
+    const imageCaption = document.createElement("p");
+    imageCaption.className = "photo-viewer-caption";
+
+    viewerContent.appendChild(closeButton);
+    viewerContent.appendChild(enlargedImage);
+    viewerContent.appendChild(imageCaption);
+
+    photoDialog.appendChild(viewerContent);
+    document.body.appendChild(photoDialog);
+
+
+    // OPEN THE VIEWER WHEN A PHOTOGRAPH IS CLICKED
+
+    photographs.forEach(function (photograph) {
+
+        photograph.addEventListener("click", function () {
+
+            enlargedImage.src = photograph.currentSrc || photograph.src;
+            enlargedImage.alt = photograph.alt;
+
+            imageCaption.textContent =
+                photograph.alt || "The International Review";
+
+            photoDialog.showModal();
+
+        });
+
+    });
+
+
+    // CLOSE BUTTON
+
+    closeButton.addEventListener("click", function () {
+        photoDialog.close();
+    });
+
+
+    // CLOSE WHEN CLICKING THE BACKDROP
+
+    photoDialog.addEventListener("click", function (event) {
+
+        if (event.target === photoDialog) {
+            photoDialog.close();
+        }
+
+    });
+
+});
