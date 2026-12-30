@@ -639,3 +639,171 @@ footer p {
     margin-top: 15px;
     letter-spacing: 0.3px;
 }
+/* =========================
+   INTERVIEW ARTICLE PAGE
+========================= */
+
+.interview-page {
+    background: var(--cream);
+    min-height: 80vh;
+}
+
+.interview-heading {
+    text-align: center;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 100px 30px 65px;
+    border-bottom: 1px solid rgba(20, 44, 67, 0.12);
+}
+
+.interview-heading h1 {
+    font-family: var(--heading);
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.interview-heading h1 span {
+    display: block;
+    color: var(--teal);
+    font-style: italic;
+}
+
+.interview-subtitle {
+    max-width: 720px;
+    margin: 0 auto 25px;
+    color: #687784;
+    font-family: var(--heading);
+    font-size: 22px;
+    line-height: 1.5;
+}
+
+.interview-byline {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 25px;
+}
+
+.interview-date {
+    color: var(--teal);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-top: 12px;
+}
+
+.interview-content {
+    max-width: 850px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 80px 45px 60px;
+}
+
+.interview-content > p {
+    font-family: Cambria, Georgia, serif;
+    font-size: 18px;
+    line-height: 1.9;
+    color: #435766;
+    margin-bottom: 30px;
+}
+
+.interview-content strong {
+    color: var(--navy);
+}
+
+.interview-section-title {
+    font-family: var(--heading);
+    font-size: 34px;
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 70px 0 30px;
+}
+
+.interview-content blockquote {
+    border-left: 3px solid var(--gold);
+    margin: 45px 0;
+    padding: 10px 0 10px 30px;
+    font-family: var(--heading);
+    font-size: 27px;
+    line-height: 1.55;
+    font-style: italic;
+    color: var(--teal);
+}
+
+.interview-content .interview-closing {
+    color: var(--navy);
+    font-family: var(--heading);
+    font-size: 24px;
+    line-height: 1.65;
+    margin-top: 35px;
+}
+
+.interview-signoff {
+    border-top: 1px solid rgba(20, 44, 67, 0.15);
+    margin-top: 75px;
+    padding-top: 35px;
+    text-align: center;
+}
+
+.appreciation-heading {
+    font-family: Cambria, Georgia, serif;
+    font-size: 17px;
+    color: #435766;
+    margin-bottom: 15px;
+}
+
+/* Reuses the exact editor signature style from about.html */
+
+.interview-signoff .editor-signature {
+    font-family: 'Monsieur La Doulaise', cursive;
+    font-size: 58px;
+    line-height: 1.4;
+    color: var(--navy);
+    margin-bottom: 0;
+}
+
+.interview-signoff .editor-title {
+    font-size: 12px;
+    color: #586B79;
+    margin-bottom: 8px;
+}
+
+.interview-signoff .editor-publication {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--teal);
+}
+
+.interview-back {
+    text-align: center;
+    padding: 0 20px 90px;
+}
+
+@media (max-width: 550px) {
+
+    .interview-heading {
+        padding: 75px 22px 50px;
+    }
+
+    .interview-content {
+        padding: 55px 24px 45px;
+    }
+
+    .interview-section-title {
+        font-size: 29px;
+        margin-top: 50px;
+    }
+
+    .interview-content blockquote {
+        font-size: 23px;
+        padding-left: 20px;
+    }
+
+    .interview-signoff .editor-signature {
+        font-size: 48px;
+    }
+}
