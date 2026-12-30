@@ -819,3 +819,108 @@ footer p {
     font-weight: 700;
     letter-spacing: 0.5px;
 }
+
+/* =========================================
+   ABOUT THE EDITOR: FULLY CENTERED LAYOUT
+========================================= */
+
+.editor-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 70px 28px 90px;
+    box-sizing: border-box;
+}
+
+.editor-heading {
+    text-align: center;
+    margin: 0 auto 55px;
+}
+
+.editor-content {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.editor-content p {
+    width: 100%;
+    margin: 0 auto 26px;
+    text-align: center;
+    line-height: 1.9;
+}
+
+.editor-portrait {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.editor-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+.editor-portrait figcaption {
+    text-align: center;
+    margin-top: 12px;
+}
+
+.editor-quote {
+    font-style: italic;
+    margin-bottom: 42px !important;
+}
+
+.editor-section {
+    width: 100%;
+    margin: 55px auto;
+    text-align: center;
+}
+
+.editor-section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.editor-section p {
+    text-align: center;
+}
+
+.editor-values,
+.closing-thought,
+.editor-thank-you {
+    text-align: center;
+}
+
+.editor-signoff {
+    text-align: center;
+    margin: 65px auto 0;
+}
+
+.editor-signature {
+    text-align: center;
+}
+
+.editor-title,
+.editor-publication {
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .editor-page {
+        padding: 45px 22px 65px;
+    }
+
+    .editor-content {
+        max-width: 100%;
+    }
+
+    .editor-section {
+        margin: 42px auto;
+    }
+}
