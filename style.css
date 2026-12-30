@@ -1285,3 +1285,28 @@ footer p {
         max-height: 75vh;
     }
 }
+
+/* =========================================
+   HOMEPAGE EDITORIAL IMAGE
+========================================= */
+
+.article-card-image-link {
+    display: block;
+    width: 100%;
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+.article-card-image {
+    display: block;
+    width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+    margin: 0 auto;
+    background: var(--cream);
+    transition: opacity 0.3s ease;
+}
+
+.article-card-image-link:hover .article-card-image {
+    opacity: 0.88;
+}
