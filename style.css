@@ -1215,3 +1215,73 @@ footer p {
         font-size: 35px;
     }
 }
+
+/* =========================================
+   EDITORIAL PHOTO LIGHTBOX
+========================================= */
+
+.photo-viewer {
+    width: min(90vw, 1050px);
+    max-width: none;
+    max-height: 90vh;
+    padding: 25px;
+    margin: auto;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: var(--navy);
+    color: var(--ivory);
+}
+
+.photo-viewer::backdrop {
+    background: rgba(8, 20, 32, 0.88);
+}
+
+.photo-viewer-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.photo-viewer-close {
+    align-self: flex-end;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: transparent;
+    color: var(--ivory);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.photo-viewer-close:hover {
+    background: var(--teal);
+}
+
+.photo-viewer-image {
+    display: block;
+    max-width: 100%;
+    max-height: 72vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.photo-viewer-caption {
+    margin-top: 18px;
+    color: var(--turquoise);
+    font-family: var(--body);
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .photo-viewer {
+        width: 94vw;
+        padding: 15px;
+    }
+
+    .photo-viewer-image {
+        max-height: 75vh;
+    }
+}
