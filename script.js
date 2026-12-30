@@ -60,3 +60,196 @@ locations.forEach(location => {
             <p>${location.description}</p>
         `);
 });
+
+/* =========================================
+   THE INTERNATIONAL REVIEW
+   WEBSITE SEARCH
+========================================= */
+
+// PUBLISHED CONTENT CATALOGUE
+
+const searchCatalogue = [
+
+    {
+        title: "Beyond Forums: Morgan Lee on Youth Advocacy & the Power of Local Action",
+        category: "Youth Advocacy · Diplomacy",
+        description: "An interview exploring youth representation, international engagement, community leadership, and local action.",
+        url: "morgan-lee.html",
+        keywords: [
+            "Morgan Lee",
+            "youth",
+            "advocacy",
+            "diplomacy",
+            "international",
+            "United Nations",
+            "UN",
+            "ECOSOC",
+            "Stafford Youth Board",
+            "New Jersey",
+            "community",
+            "leadership",
+            "human rights",
+            "youth representation"
+        ]
+    },
+
+    {
+        title: "A Message from the Editor",
+        category: "About the Publication",
+        description: "Discover the founding philosophy, editorial vision, and purpose behind The International Review.",
+        url: "about.html",
+        keywords: [
+            "Penelope Nevarez",
+            "editor",
+            "publication",
+            "international affairs",
+            "human rights",
+            "diplomacy",
+            "editorial",
+            "philosophy",
+            "purpose"
+        ]
+    },
+
+    {
+        title: "With Gratitude",
+        category: "Acknowledgements",
+        description: "A message of appreciation for the individuals and communities supporting The International Review.",
+        url: "gratitude.html",
+        keywords: [
+            "gratitude",
+            "thanks",
+            "acknowledgements",
+            "appreciation",
+            "contributors"
+        ]
+    }
+
+];
+
+
+// SEARCH ELEMENTS
+
+const searchForm = document.getElementById("site-search");
+const searchInput = document.getElementById("search-input");
+const searchResults = document.getElementById("search-results");
+const searchStatus = document.getElementById("search-status");
+const searchResultsList = document.getElementById("search-results-list");
+const closeSearch = document.getElementById("close-search");
+
+
+// ONLY RUN SEARCH WHEN THE SEARCH INTERFACE EXISTS
+
+if (
+    searchForm &&
+    searchInput &&
+    searchResults &&
+    searchStatus &&
+    searchResultsList &&
+    closeSearch
+) {
+
+    // DISPLAY SEARCH RESULTS
+
+    function displaySearchResults(query) {
+
+        const normalizedQuery = query.trim().toLowerCase();
+
+        searchResults.hidden = false;
+        searchResultsList.innerHTML = "";
+
+        if (!normalizedQuery) {
+            searchStatus.textContent =
+                "Enter a topic, contributor, or keyword to begin.";
+
+            return;
+        }
+
+        const matches = searchCatalogue.filter(article => {
+
+            const searchableText = [
+                article.title,
+                article.category,
+                article.description,
+                ...article.keywords
+            ].join(" ").toLowerCase();
+
+            return searchableText.includes(normalizedQuery);
+
+        });
+
+        if (matches.length === 0) {
+
+            searchStatus.textContent =
+                `No publications found for "${query}".`;
+
+            return;
+        }
+
+        searchStatus.textContent =
+            `${matches.length} publication(s) found.`;
+
+        matches.forEach(article => {
+
+            const card = document.createElement("article");
+
+            card.className = "search-result-card";
+
+            const category = document.createElement("p");
+            category.className = "article-category";
+            category.textContent = article.category;
+
+            const heading = document.createElement("h3");
+            const link = document.createElement("a");
+
+            link.href = article.url;
+            link.textContent = article.title;
+
+            heading.appendChild(link);
+
+            const description = document.createElement("p");
+            description.textContent = article.description;
+
+            const readMore = document.createElement("a");
+            readMore.href = article.url;
+            readMore.className = "search-read-more";
+            readMore.textContent = "READ PUBLICATION →";
+
+            card.appendChild(category);
+            card.appendChild(heading);
+            card.appendChild(description);
+            card.appendChild(readMore);
+
+            searchResultsList.appendChild(card);
+
+        });
+
+    }
+
+
+    // SUBMIT SEARCH
+
+    searchForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        displaySearchResults(searchInput.value);
+
+        searchResults.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+
+
+    // CLOSE SEARCH RESULTS
+
+    closeSearch.addEventListener("click", function() {
+
+        searchResults.hidden = true;
+        searchInput.value = "";
+
+    });
+
+}
