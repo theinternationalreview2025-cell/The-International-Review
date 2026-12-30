@@ -2,7 +2,13 @@
 // COPYRIGHT YEAR
 document.getElementById("year").textContent =
     new Date().getFullYear();
+// ONLY INITIALIZE THE MAP ON PAGES THAT CONTAIN IT
 
+if (
+    document.getElementById("impact-map") &&
+    window.L &&
+    window.L.maptiler
+) {
 // MAPTILER API KEY
 const MAPTILER_KEY = "1AjlQ6Z4Ey5dC6hQVPka";
 
@@ -334,3 +340,19 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+locations.forEach(location => {
+
+    L.marker(location.coordinates)
+
+    .addTo(map)
+
+    .bindPopup(`
+
+    <h3>${location.name}</h3>
+
+    <p>${location.description}</p>
+
+    `);
+
+});
+}
