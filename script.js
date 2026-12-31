@@ -1,7 +1,10 @@
 
 // COPYRIGHT YEAR
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
 // ONLY INITIALIZE THE MAP ON PAGES THAT CONTAIN IT
 
 if (
@@ -66,7 +69,7 @@ locations.forEach(location => {
             <p>${location.description}</p>
         `);
 });
-
+} // END MAP INITIALIZATION
 /* =========================================
    THE INTERNATIONAL REVIEW
    WEBSITE SEARCH
@@ -130,7 +133,6 @@ const searchCatalogue = [
             "contributors"
         ]
     }
-
 ];
 
 
@@ -338,21 +340,4 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
     });
-
 });
-locations.forEach(location => {
-
-    L.marker(location.coordinates)
-
-    .addTo(map)
-
-    .bindPopup(`
-
-    <h3>${location.name}</h3>
-
-    <p>${location.description}</p>
-
-    `);
-
-});
-}
